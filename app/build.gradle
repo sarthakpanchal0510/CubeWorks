@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+def signingVars = ['CUBEWORKS_KEYSTORE','CUBEWORKS_STORE_PASSWORD','CUBEWORKS_KEY_ALIAS','CUBEWORKS_KEY_PASSWORD']
+def signingAvailable = signingVars.every { System.getenv(it) }
+android {
+    namespace 'com.cubeworks.offline'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.cubeworks.offline'
+        minSdk 26
+        targetSdk 36
+        versionCode 7
+        versionName '1.0.6'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        if (signingAvailable) {
+            release {
+                storeFile file(System.getenv('CUBEWORKS_KEYSTORE'))
+                storePassword System.getenv('CUBEWORKS_STORE_PASSWORD')
+                keyAlias System.getenv('CUBEWORKS_KEY_ALIAS')
+                keyPassword System.getenv('CUBEWORKS_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingAvailable) signingConfig signingConfigs.release
+        }
+    }
+}
