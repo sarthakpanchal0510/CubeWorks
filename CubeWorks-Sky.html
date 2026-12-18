@@ -951,7 +951,7 @@ svg{display:block;flex:none}a:focus-visible,button:focus-visible,input:focus-vis
 .top,.top nav,.top nav a,.person,.brandx,.streak,.avatar,.go,.badge,.sectionhead,.all,.caption,.caption span,.tool,.toolicon,.finder,.term,.course-progress,.num,.reset,.starter-bar a,.starter-bar .starter-link{display:flex;align-items:center}
 .top{height:80px;justify-content:space-between;position:relative}
 .brandx{font-size:24px;letter-spacing:-1.1px;font-weight:800;gap:9px}.brandx svg{width:34px}
-.top nav{gap:10px;position:absolute;left:50%;transform:translateX(-50%)}.top nav a{gap:9px;color:#63708a;padding:12px 17px;line-height:20px;border-radius:14px;font-weight:700;font-size:15px;letter-spacing:-.012em}
+.top nav{gap:10px;position:absolute;left:50%;transform:translateX(-50%)}.top nav a{min-height:44px;gap:9px;color:#63708a;padding:12px 17px;line-height:20px;border-radius:14px;font-weight:700;font-size:15px;letter-spacing:-.012em}
 .top nav a[aria-current],.top nav a:hover{color:var(--blue);background:#edf3ff}.top nav a[aria-current] svg{stroke-width:2.2}
 .person{gap:19px}.streak{gap:7px;color:#46536d;font-size:14px;font-weight:700}.person:has(.avatar) .streak{border-right:1px solid #dee5f0;padding-right:19px;height:26px}.avatar{border-radius:50%}
 .hero{isolation:isolate;position:relative;overflow:hidden;border-radius:30px;background:#ddecff;height:clamp(310px,27vw,350px);display:flex;align-items:center;box-shadow:0 1px 3px #212c4106}
@@ -1006,7 +1006,7 @@ progress::-webkit-progress-bar{background:#dfe8ff}progress::-webkit-progress-val
 .top nav a{flex-direction:column;font-size:12px;gap:2px;padding:7px 15px;line-height:1.3}.top{height:74px}.streak span{font-size:13px}.cloudcube{left:51%;right:0}.cloudcube img{height:88%;top:4%}.intro p{max-width:310px}.hero{height:300px}.caption>svg{display:none}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.caption h3{font-size:15px}.caption span{font-size:13px}.num{top:8px;left:8px;width:24px;height:24px;font-size:12px}.thumb img{height:73%}
 }
 @media(max-width:760px){
-.wrap{width:calc(100% - 36px)}.top{height:65px}.top nav{position:fixed;bottom:0;left:0;right:0;transform:none;background:#fffffffa;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 10px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px #19345c05}.top nav a{gap:4px;padding:6px 2px;font-size:11.5px}.top nav svg{width:22px;height:22px}
+.wrap{width:calc(100% - 36px)}.top{height:65px}.top nav{position:fixed;bottom:0;left:0;right:0;transform:none;background:#fffffffa;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:7px 10px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px #19345c05}.top nav a{gap:4px;padding:6px 2px;font-size:11.5px}.top nav svg{width:22px;height:22px}
 .top nav a[aria-current],.top nav a:hover{background:transparent}.top nav a[aria-current] svg{fill:#dfebff}.brandx{font-size:21px}.avatar svg{width:35px;height:35px}.streak{gap:4px}.streak svg{width:18px}.streak span{font-size:12px}.person:has(.avatar) .streak{padding-right:12px;height:22px}
 #page{margin-top:18px;margin-bottom:calc(104px + env(safe-area-inset-bottom))}.intro{padding-left:4.8%}.intro h1{font-size:clamp(29px,5.5vw,40px);margin:10px 0 6px}.badge{font-size:11px;padding:6px 10px;gap:5px}.badge svg{width:16px;height:16px}.intro p{font-size:14px;max-width:245px;line-height:1.55}.go{font-size:14px;gap:12px;padding:0 19px;min-height:47px;border-radius:14px}.intro .go{margin-top:19px}.cloudcube{left:49%}.cloudcube img{height:81%;top:7%}.hero{border-radius:24px;height:265px}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:clamp(105px,30vw,178px)}.sectionhead{margin:24px 0 13px}.sectionhead h2{font-size:21px}.all{font-size:13px;gap:4px}.all svg{width:16px}
@@ -1095,6 +1095,16 @@ html{scroll-padding:70px 0 90px}
 #dialog .play-controls select{flex:1;min-width:102px;padding:4px}#dialog .move-chips button{padding:6px;min-width:33px;min-height:35px;font-size:13px}
 #dialog .move-chips .done{background:#d8f3e8;color:#205b49}#dialog .move-chips .current,#dialog .play-controls .primary{color:white;background:var(--blue);border-color:var(--blue)}
 @media(max-width:370px){#dialog .dialog-inner{padding:14px}#dialog .play-controls button{padding:6px 8px}#dialog .play-controls select{min-width:95px}.cloudcube{inset:38% 0 19%}}
+
+.app-version{color:var(--dim);font-weight:600}
+@media(min-width:761px) and (max-width:1150px){
+ .top nav{position:static;transform:none;gap:2px}
+ .top nav a{padding-inline:10px}
+}
+@media(max-width:370px){
+ .top nav{padding-inline:4px}
+ .top nav a{font-size:11px;min-width:0}
+}
 :root{--panel:white;--mint:#225ae0;--pink:#245bd9;--muted:#526683;--bg:var(--paper);--soft:#ecf3ff;--edge:#d8e3f3;--top:81px;--mono:"Space Mono",monospace}
 html{scroll-padding-top:calc(var(--top) + 14px)}
 .skip{background:var(--blue);color:white;z-index:100;position:fixed;border-radius:0 0 12px 0}
@@ -3286,6 +3296,7 @@ function teachCross(host,goal,mask){
 const iconSet={
 home:'<path d="M3 10l9-7.5 9 7.5v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/>',
 learn:'<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1V5Zm9 1v14"/>',
+methods:'<path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5" fill="none"/>',
 practice:'<path d="M3 9v6m3-9v12M18 6v12m3-9v6M6 12h12M1 12h2m18 0h2"/>',
 library:'<path d="M4 4v16M8 4v16m4-16v16m4-15 4 14"/>',
 timer:'<circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/>',
@@ -3306,11 +3317,11 @@ const ic=(name,w=20)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fil
 const logo='<svg width="38" height="40" viewBox="0 0 38 40" aria-hidden="true"><path fill="#488bff" d="M2 10 17.6 1a3 3 0 0 1 2.8 0L36 10 19 20Z"/><path fill="#2150d4" d="M1 11.6 18 21.6V40L2.6 31a3 3 0 0 1-1.6-2.6Z"/><path fill="#306bf5" d="M37 11.6 20 21.6V40l15.4-9a3 3 0 0 0 1.6-2.6Z"/><path d="M9 5.6 28.6 17v19M29 5.6 9.4 17v19M0 20.6l19 11 19-11" fill="none" stroke="#fff" stroke-width="2"/></svg>';
 const fox='<svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ffebc7"/><path d="M8 28Q4 16 8 8q6 0 12 7 4-1 8 0 6-7 12-7 4 8 0 20Q38 39 24 42 10 39 8 28" fill="#f39340"/><path fill="#af5520" d="m10 12 6 5-6 3zm28 0-6 5 6 3Z"/><path fill="#fff9ed" d="M6 28q10-6 18 4 8-10 18-4-1 10-18 14Q7 38 6 28"/><g fill="#432b2c"><ellipse cx="17" cy="25" rx="2" ry="2.6"/><ellipse cx="31" cy="25" rx="2" ry="2.6"/><path d="M20.6 31q3-2 6.8 0-3.4 7-6.8 0"/></g><path d="M20 35q4 3 8 0" fill="none" stroke="#432b2c" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const flame='<svg viewBox="0 0 24 26" width="21" height="23" aria-hidden="true"><path fill="#ff792e" d="M10 1C18 4 21 13 19 13Q21 12 21 9C28 25 9 31 3 21-1 14 5 10 5 8q0 4 2 5C11 9 12 5 10 1"/><path fill="#ffcd42" d="M12 12q10 11 0 12Q4 22 12 12"/></svg>';
-const tabs=[['home','Home'],['learn','Learn'],['practice','Practice'],['library','Library']];
+const tabs=[['home','Home'],['learn','Learn'],['methods','Methods'],['practice','Practice'],['library','Library']];
 const head=document.querySelector('.skybar');
 const android=location.origin==='https://appassets.androidplatform.net';
 const hosted=location.hostname.endsWith('.preview.chatgpt.site')||location.hostname==='127.0.0.1';
-const destinations={home:'home',learn:'learn/start',practice:'train',library:'library'};
+const destinations={home:'home',learn:'learn/start',methods:'learn/methods',practice:'train',library:'library'};
 const profileKey='sky-days';let days=[];try{days=JSON.parse(localStorage.getItem(profileKey)||'[]');if(!Array.isArray(days))days=[]}catch{}
 function localDay(i=0){const t=new Date();t.setDate(t.getDate()-i);return t.toDateString()}
 function streak(){let k=days.includes(localDay())?0:1,n=0;while(n<days.length&&days.includes(localDay(k+n)))n++;return n}
@@ -3407,11 +3418,11 @@ function library(){
  je.innerHTML=title('Library','Find a case, look up a word, or learn a new method.')+collections([2,3,5,1])+
  '<div class="sectionhead"><h2>Reference tools</h2></div><div class="tools">'+tool('#learn','learn','Step-by-step guides','Beginner through advanced',2)+
  '<button class="tool" data-guide><span class="toolicon tone3">'+ic('cube',25)+'</span><div><h3>Move notation</h3><small>Read turns and symbols</small></div>'+ic('right',18)+'</button>'+
- tool('#solver','target','Cube solver','Get a verified solution',0)+'</div><div class="downloads">'+downloads()+'</div>';
+ tool('#solver','target','Cube solver','Get a verified solution',0)+'</div><div class="downloads">'+downloads()+'<small class="app-version">CubeWorks v1.4.1</small></div>';
 }
 function downloads(){
  const link=android||hosted?'<a class="all" href="/downloads/CubeWorks-Offline.html" download="CubeWorks-Offline.html">Save offline HTML</a>':'<button class="all" data-export>Save offline HTML</button>';
- return link+(hosted?'<a class="all" href="/downloads/CubeWorks-1.4.0-debug.apk" download>Download Android app</a>':'');
+ return link+(hosted?'<a class="all" href="/downloads/CubeWorks-1.4.1-debug.apk" download>Download Android app</a>':'');
 }
 function dictionary(){
  je.innerHTML=title('Cube dictionary','Choose a word to see it on a 3D cube.')+'<label class="finder">'+ic('search')+'<input type="search" placeholder="Search for a word" aria-label="Search for a word"></label><div class="words"></div>';
@@ -3456,7 +3467,8 @@ function route(){
  cleanup=undefined;
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  const [,tab,mode,id]=location.hash.split(/[#/]/);
- const active=tab==='learn'&&id!=='hunt'?'learn':['train','practice','timer','solver'].includes(tab)||id==='hunt'?'practice':['algorithms','patterns','dictionary','library'].includes(tab)?'library':'home';
+ const studyingMethod=tab==='learn'&&(mode==='methods'||methodCourses.some(course=>course.key===mode));
+ const active=studyingMethod?'methods':tab==='learn'&&id!=='hunt'?'learn':['train','practice','timer','solver'].includes(tab)||id==='hunt'?'practice':['algorithms','patterns','dictionary','library'].includes(tab)?'library':'home';
  updateHeader(active);
  je.replaceChildren();je.style.removeProperty('--chapter-art');
  je.className='wrap '+active+'page';
